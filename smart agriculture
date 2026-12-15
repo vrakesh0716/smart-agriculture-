@@ -1,0 +1,357 @@
+# PROJECT: AI-BASED SMART AGRICULTURE SYSTEM FOR PEST DETECTION AND PESTICIDE RECOMMENDATION
+
+Act as an expert Python developer, AI/ML engineer, and full-stack developer.
+
+I have an existing Smart Agriculture project developed using Python and Streamlit. I want you to upgrade the existing project into a complete, professional AI-based Smart Agriculture System.
+
+**IMPORTANT:**
+- First inspect my complete existing project and understand its folder structure.
+- Do not create a completely new project.
+- Do not delete or overwrite my existing working files unnecessarily.
+- Preserve all existing AI models, datasets, prediction functions, configurations, and features.
+- Reuse my existing PlantVillage disease detection model and leaf/non-leaf validation model.
+- Before modifying files, create a backup of important existing files.
+- Do not replace working AI models with dummy predictions or random results.
+- Implement features step by step and test them.
+
+## 1. EXISTING FEATURES TO PRESERVE
+
+My existing project includes:
+
+- Python and Streamlit website.
+- PlantVillage AI plant disease detection model.
+- Leaf and non-leaf image validation model.
+- Camera image capture.
+- Gallery image upload.
+- Crop name selection.
+- Disease prediction.
+- Basic pesticide/treatment recommendations.
+- Existing website pages and design.
+- GitHub repository and existing configurations.
+
+Preserve and improve these features.
+
+## 2. FARMER DASHBOARD
+
+Create a professional dashboard displaying:
+
+- Total number of detections.
+- Healthy plants.
+- Infected plants.
+- Most commonly detected diseases.
+- Recent detection history.
+- Weather summary.
+- Selected farming location.
+
+Use charts and attractive cards.
+
+## 3. AI PEST AND DISEASE DETECTION
+
+Improve the existing detection system.
+
+Requirements:
+
+- Allow image upload from gallery.
+- Allow live camera capture.
+- Allow crop selection.
+- Validate whether the uploaded image is a plant leaf.
+- Reject selfies and unrelated images.
+- Display the message:
+  "Please upload or capture a clear plant leaf image."
+- Detect the plant disease using the existing trained model.
+- Display disease name and prediction confidence.
+- Warn the farmer if the selected crop does not match the detected crop, where supported.
+- Display healthy plant results correctly.
+- Handle invalid images and prediction errors safely.
+
+Also design the architecture to support insect pest detection as a separate AI module. Do not pretend that a disease classification model detects insect pests.
+
+## 4. LIVE WEATHER SYSTEM
+
+Create a complete Live Weather page.
+
+Display:
+
+- Current temperature.
+- Weather conditions.
+- Humidity.
+- Wind speed.
+- Rainfall.
+- Weather forecast for the next 5–7 days.
+- Location name.
+- Date and time.
+
+Use a reliable weather API such as OpenWeatherMap or another suitable weather provider.
+
+Store API keys securely using environment variables or Streamlit secrets.
+
+Provide clear error messages if the weather API is unavailable.
+
+## 5. AUTOMATIC GPS LOCATION
+
+Implement automatic location detection.
+
+Requirements:
+
+- Request permission from the browser to access GPS location.
+- Fetch latitude and longitude.
+- Convert coordinates into a readable location using reverse geocoding.
+- Fetch weather using the detected coordinates.
+- Display the detected village, town, district or city.
+- Provide a button to refresh the current location.
+- Handle location permission denial and unavailable GPS.
+
+Never silently assume the farmer's location.
+
+## 6. MANUAL LOCATION SELECTION
+
+Provide a separate manual location option.
+
+Requirements:
+
+- Search by village, town, district or city.
+- Allow farmers to enter their location manually.
+- Provide location search suggestions if possible.
+- Convert the selected location into latitude and longitude using geocoding.
+- Fetch weather for the selected location.
+- Allow switching between GPS and manual location.
+
+Both automatic and manual location options must work independently.
+
+## 7. GOOGLE MAPS INTEGRATION
+
+Connect both location methods to Google Maps.
+
+For automatic GPS:
+- Use the detected latitude and longitude.
+- Add an "Open in Google Maps" link.
+
+For manual location:
+- Use the selected location's coordinates.
+- Add an "Open in Google Maps" link.
+
+Display a map preview if a suitable map integration is available.
+
+Do not invent coordinates.
+
+## 8. WEATHER-BASED FARMING RECOMMENDATIONS
+
+Create an intelligent recommendation system based on weather information.
+
+Examples:
+
+- Warn farmers if rain is expected before pesticide spraying.
+- Show irrigation guidance based on weather conditions.
+- Display high humidity alerts.
+- Show possible fungal disease risk warnings.
+- Provide weather-related crop care suggestions.
+
+Clearly distinguish weather-based risk alerts from confirmed AI disease detections.
+
+## 9. PESTICIDE AND TREATMENT RECOMMENDATIONS
+
+After disease identification, show:
+
+- Detected disease.
+- Affected crop.
+- Symptoms.
+- Recommended treatment.
+- Organic treatment options.
+- Suitable pesticide options where verified.
+- Preventive measures.
+
+IMPORTANT:
+- Recommendations must be crop-specific and disease-specific.
+- Use reliable agricultural references and verified product label information.
+- Never invent pesticide dosage.
+- Include safety precautions.
+- Do not recommend spraying when weather conditions are unsuitable.
+- If the prediction is uncertain, recommend expert verification.
+
+## 10. DATABASE AND DETECTION HISTORY
+
+Use Supabase as the preferred online database.
+
+Create tables to store:
+
+- Farmer information.
+- Detection ID.
+- Crop name.
+- Uploaded image reference.
+- Predicted disease or pest.
+- Confidence score.
+- Treatment recommendation.
+- Latitude and longitude.
+- Village or location name.
+- Temperature.
+- Humidity.
+- Rainfall.
+- Detection date and time.
+
+Requirements:
+
+- Save every successful detection.
+- Save relevant weather and location information.
+- Display previous detections in a Detection History page.
+- Allow farmers to view individual detection details.
+- Allow searching and filtering by crop and date.
+- Provide an option to delete their own history records.
+- Ensure users cannot access other farmers' private records.
+
+If Supabase is not configured, provide a working SQLite development fallback.
+
+Do not lose existing project data during database migration.
+
+## 11. FARMER LOGIN AND REGISTRATION
+
+Create:
+
+- Farmer registration.
+- Login.
+- Logout.
+- User profile.
+- Secure password hashing.
+- User-specific detection history.
+
+Use proper session management and secure database access.
+
+## 12. MULTILINGUAL SUPPORT
+
+Provide language selection:
+
+- English.
+- Kannada.
+- Telugu.
+
+Translate important navigation labels, disease information, treatment recommendations and weather alerts.
+
+Keep English as the default language.
+
+## 13. CROP MONITORING
+
+Create a Crop Monitoring page.
+
+Allow farmers to:
+
+- Add crop information.
+- Record crop planting dates.
+- Monitor crop health.
+- View previous detection records for each crop.
+- Track disease history.
+
+## 14. PDF REPORT GENERATION
+
+Generate downloadable PDF reports containing:
+
+- Project name.
+- Farmer details.
+- Crop name.
+- Uploaded image if available.
+- Detected disease.
+- Confidence score.
+- Recommended treatment.
+- Weather information.
+- Location.
+- Detection date.
+
+## 15. WEBSITE DESIGN
+
+Create a professional and responsive agriculture-themed interface.
+
+Design requirements:
+
+- Modern green and white theme.
+- Clean navigation sidebar.
+- Responsive design for desktop and mobile.
+- Professional dashboard cards.
+- Attractive charts.
+- Easy-to-understand icons.
+- Clear success and error messages.
+- Consistent page layouts.
+
+Website navigation:
+
+1. Home Dashboard
+2. Pest and Disease Detection
+3. AI Recommendations
+4. Live Weather
+5. Location and Google Maps
+6. Detection History
+7. Crop Monitoring
+8. Reports
+9. User Profile
+10. About Project
+
+## 16. TECHNICAL REQUIREMENTS
+
+- Python.
+- Streamlit.
+- TensorFlow/Keras.
+- Existing trained AI models.
+- SQLite and Supabase.
+- OpenWeatherMap or another suitable weather API.
+- Geocoding API.
+- Google Maps links.
+- Matplotlib or Plotly for charts.
+
+Use modular Python code.
+
+Separate:
+- AI prediction logic.
+- Weather API logic.
+- Location logic.
+- Database operations.
+- Recommendation logic.
+- UI components.
+
+Create or update requirements.txt appropriately.
+
+Create a .env.example file without real API keys.
+
+Never expose API keys, passwords or secrets in GitHub.
+
+## 17. TESTING AND ERROR HANDLING
+
+Test:
+
+- Website startup.
+- Existing AI model loading.
+- Camera capture.
+- Gallery image upload.
+- Leaf validation.
+- Disease detection.
+- GPS location.
+- Manual location.
+- Weather API.
+- Google Maps links.
+- Database saving.
+- Detection history.
+- Login and registration.
+- PDF report generation.
+
+Fix errors before considering each feature complete.
+
+## 18. DEVELOPMENT INSTRUCTIONS
+
+I am a beginner in Python and software development.
+
+Therefore:
+
+1. Inspect my existing files first.
+2. Explain what you found.
+3. Show the implementation plan.
+4. Modify the existing project carefully.
+5. Give me the complete corrected code.
+6. Tell me which files were created or modified.
+7. Give exact terminal commands to install dependencies and run the application.
+8. Do not skip important implementation steps.
+9. Do not claim a feature works until it has been tested.
+10. If API credentials are required, explain how I can obtain and configure them.
+
+Start by inspecting the existing project. Do not immediately overwrite files.
+
+**FINAL GOAL:**
+
+Build a fully working, professional AI-Based Smart Agriculture System that combines AI pest and disease detection, pesticide recommendations, automatic GPS location, manual location selection, Google Maps integration, live weather, weather-based farming advice, farmer accounts, persistent database storage, detection history and PDF reports.
+
+Preserve all previously completed project work and make sure the final website works on both desktop and mobile browsers.
