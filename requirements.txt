@@ -3,4 +3,4 @@ pandas>=2.0,<3
 Pillow>=10.0
 reportlab>=4.0
 numpy>=1.26,<2.2
-tensorflow==2.19.0
+tensorflow-cpu==2.19.0
